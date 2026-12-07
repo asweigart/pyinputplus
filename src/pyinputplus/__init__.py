@@ -1686,17 +1686,15 @@ def inputPassword(
     postValidateApplyFunc=None,
 ):
     # type: (str, str, Any, bool, Optional[float], Optional[int], Union[None, str, bool], Union[None, Sequence[Union[Pattern, str]]], Union[None, Sequence[Union[Pattern, str, Sequence[Union[Pattern, str]]]]], Optional[Callable], Optional[Callable]) -> Any
-    """Prompts the user to enter a password. Mask characters will be displayed
-    instead of the actual characters. If ``correctPassword`` is ``None``, then any input
-    is accepted and returned by ``inputPassword()``. The default for strip is ``''`` so
-    that no whitespace striping occurs.
+    """Prompts the user to enter a password and returns the validated input.
+    Mask characters will be displayed instead of the actual characters.
+    Password verification is left to the caller; this function applies the common
+    blank-input and allow/block regex validation options. Blank input is rejected
+    by default. The default for ``strip`` is ``''`` so that whitespace is preserved.
 
-    By default, ``limit`` is set to 1, so an incorrect password attempt results in
-    raising ``RetryLimitException``. If ``limit`` is set to ``None``, then user is asked
-    again for a correct password forever. The ``wrongPasswordMsg`` string is displayed
-    whenever the user enters an incorrect password.
-
-    If ``correctPassword`` is set to None, all input is accepted.
+    The default ``limit=None`` allows unlimited input attempts. If a limit is set,
+    exhausting the attempts returns ``default`` when provided, or raises
+    ``RetryLimitException`` otherwise.
 
     The ``mask`` is the character used to display instead of the actual keystrokes.
     It can be set to ``None`` (don't hide keystrokes), a blank string (don't show
