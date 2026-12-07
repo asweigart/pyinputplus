@@ -17,8 +17,9 @@ import stdiomask  # type: ignore
 
 import gettext, os
 FOLDER_OF_THIS_FILE = os.path.dirname(os.path.abspath(__file__))
-enLang = gettext.translation('pyinputplus', localedir=os.path.join(FOLDER_OF_THIS_FILE, 'locale'), languages=['en'])
+enLang = gettext.translation('pyinputplus', localedir=os.path.join(FOLDER_OF_THIS_FILE, 'locale'), languages=['en'], fallback=True)
 enLang.install()
+_ = enLang.gettext
 # TODO - should i have a setLang() function?
 
 __version__ = "0.2.12"  # type: str
